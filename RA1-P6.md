@@ -90,5 +90,76 @@ Desde la terminal ejecutamos:
 ```cmd
 sudo docker network connect mysql-net mysql
 ```
+<img width="1313" height="793" alt="image" src="https://github.com/user-attachments/assets/a1fbbe6e-6bab-402a-8748-a23a77d578dc" />
+
+## Paso 5: Crear el archivo docker-compose.yml de phpMyAdmin
+
+Creamos una nueva carpeta:
+
+```cmd
+sudo mkdir -p /opt/phpmyadmin
+cd /opt/phpmyadmin
+```
+<img width="1289" height="779" alt="image" src="https://github.com/user-attachments/assets/d273791d-030f-4f70-926e-23dd74bf37a8" />
+
+Creamos el archivo:
+
+```cmd
+sudo nano docker-compose.yml
+```
+Contenido del archivo:
+
+```cmd
+services:
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+```
+## Paso 6: Levantar el contenedor de phpMyAdmin
+
+```cmd
+sudo docker compose up -d
+```
+<img width="1314" height="790" alt="image" src="https://github.com/user-attachments/assets/fd656a3e-66d3-4aca-a914-702d9273cdbc" />
+
+Comprobamos:
+
+```cmd
+sudo docker ps
+```
+<img width="1306" height="799" alt="image" src="https://github.com/user-attachments/assets/b9ad3797-98da-4fea-b65c-df52e32dd3fb" />
+
+## Paso 7: Añadir el contenedor phpMyAdmin a la red
+
+```cmd
+sudo docker network connect mysql-net phpmyadmin
+```
+<img width="1302" height="782" alt="image" src="https://github.com/user-attachments/assets/54e93077-2c65-4eef-a15d-5073cd441aad" />
+
+Para verificar:
+
+```cmd
+sudo docker network inspect mysql-net
+```
+
+<img width="1321" height="794" alt="image" src="https://github.com/user-attachments/assets/cebe0f1f-b219-4ff2-b685-a4717ca9274e" />
+
+## Paso 8: Acceder a phpMyAdmin
+Abrimos el navegador en:
+
+```cmd
+http://localhost:8080
+```
+
+<img width="1315" height="793" alt="image" src="https://github.com/user-attachments/assets/b3d19c77-f0af-4583-8994-698de7cbe187" />
+
+<img width="1336" height="789" alt="image" src="https://github.com/user-attachments/assets/92a2c384-2d7f-4133-9064-754434c24965" />
+
 
 
