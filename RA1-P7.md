@@ -209,6 +209,7 @@ VALUES ('wassim', 'wassim@example.com', 'HASH_GENERADO_AQUI');
 `Abrimos el navegador en:http://localhost`
 <img width="1316" height="805" alt="image" src="https://github.com/user-attachments/assets/b8dbe678-463b-40e5-ab7d-07a1fb06a2ee" />
 
+<img width="1323" height="802" alt="image" src="https://github.com/user-attachments/assets/cae60a69-15b5-497f-bcaf-90a2b1e15cc4" />
 
 
 
